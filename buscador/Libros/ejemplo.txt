@@ -1,0 +1,6 @@
+La red conecta dos equipos
+El servicio responde al cliente
+El operador revisa la red local
+Cada hilo procesa un tramo
+El registro guarda el resultado
+El informe describe la red simulada

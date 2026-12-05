@@ -1,0 +1,12 @@
+*.o
+/buscador/obj/
+/buscador/exec/
+/procesos-posix/PA
+/procesos-posix/PB
+/procesos-posix/PC
+/procesos-posix/PD
+/procesos-posix/Manager
+/procesos-posix/BackupWorker
+/procesos-posix/estudiantes/
+/procesos-posix/backup/
+/procesos-posix/log.txt
