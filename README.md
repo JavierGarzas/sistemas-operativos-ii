@@ -1,41 +1,17 @@
-# Sistemas Operativos II
+# SSOOIIGLE con clientes y créditos
 
-Dos prácticas de programación de sistemas en Linux. El proyecto principal es **SSOOIIGLE**, un buscador de texto que reparte un documento entre varios hilos y reúne las coincidencias en orden de lectura.
-
-| Práctica | Tecnologías | Qué demuestra |
-| --- | --- | --- |
-| [Buscador multihilo](buscador/) | C++17, GNU Make, `std::thread`, mutex y variable de condición | División del trabajo por tramos y sincronización de resultados |
-| [Procesos POSIX](procesos-posix/) | C11, POSIX, GNU Make | Creación y ejecución de procesos, tuberías, señales y copias de seguridad |
-
-## Demo del buscador
-
-En Linux, con GNU Make y un compilador compatible con C++17:
+Versión experimental de Sistemas Operativos II de **Víctor de Manuel Alhambra y Javier Garzás Calero**. Amplía la práctica de búsqueda concurrente con clientes gratuitos y prémium, un límite de concurrencia mediante un semáforo de C++20 y un servicio de recarga de créditos simulado.
 
 ```bash
-cd buscador
 make
-./exec/SSOOIIGLE ejemplo.txt red 3
 ```
 
-El texto de muestra contiene tres coincidencias de `red`, en las líneas **1, 3 y 6**. Cada coincidencia muestra el tramo asignado a su hilo, el número de línea y las palabras que la rodean. La búsqueda distingue mayúsculas y compara tokens delimitados por espacios en blanco.
+Requiere GNU Make y un compilador con soporte para C++20 y `std::counting_semaphore`. Para explorar la simulación en Linux, puede acotarse su ejecución con:
 
-```mermaid
-flowchart LR
-    A["Archivo de texto"] --> B["Lectura y reparto por tramos"]
-    B --> C["Hilo 1"]
-    B --> D["Hilo 2"]
-    B --> E["Hilo 3"]
-    C --> F["Resultados publicados por turno"]
-    D --> F
-    E --> F
+```bash
+timeout 15s ./exec/SSOOIIGLE 4
 ```
 
-Cada hilo busca en su propio tramo y acumula coincidencias localmente. Una variable de condición establece el turno de salida para que los bloques se impriman en orden. El coordinador espera a todos los hilos con `join`.
+Las peticiones y tipos de cliente pueden variar entre ejecuciones. La coordinación del modelo de créditos presenta bloqueos intermitentes y el hilo de pagos puede seguir esperando al finalizar los clientes. Si el programa vence el límite de tiempo, `timeout` devuelve el código 124. La versión de búsqueda independiente está en [`main`](https://github.com/JavierGarzas/sistemas-operativos-ii/tree/main).
 
-## Variante experimental
-
-La rama [`experimental/creditos`](https://github.com/JavierGarzas/sistemas-operativos-ii/tree/experimental/creditos) contiene una práctica en C++20 realizada en equipo con Víctor de Manuel Alhambra. Simula clientes concurrentes con distintos niveles de acceso y un servicio de créditos. El flujo de créditos presenta bloqueos intermitentes.
-
-## Autoría
-
-Prácticas de la asignatura Sistemas Operativos II de Javier Garzás Calero. La práctica experimental acredita a sus dos autores en su propio README. Los textos y datos usados en las demos son sintéticos.
+Los textos incluidos son muestras sintéticas.

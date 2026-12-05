@@ -1,0 +1,3 @@
+Un proceso coordina el trabajo
+El sistema reúne los resultados
+Cada hilo procesa una parte

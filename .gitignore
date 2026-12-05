@@ -10,3 +10,6 @@
 /procesos-posix/estudiantes/
 /procesos-posix/backup/
 /procesos-posix/log.txt
+/obj/
+/exec/
+*.o
